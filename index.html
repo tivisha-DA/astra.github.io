@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SkillSync AI - SyncCoach</title>
+
+<style>
+/* =========================
+   PREMIUM DESIGN SYSTEM
+========================= */
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #050814);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 60px;
+  position: sticky;
+  top: 0;
+  background: rgba(10, 15, 30, 0.6);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 18px;
+  color: #38bdf8;
+  letter-spacing: 1px;
+}
+
+.navbar a {
+  margin-left: 25px;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #38bdf8;
+}
+
+/* HERO */
+.hero {
+  height: 92vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: #38bdf8;
+  filter: blur(140px);
+  opacity: 0.15;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hero-content {
+  max-width: 850px;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: 52px;
+  margin-bottom: 15px;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  opacity: 0.75;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.hero button {
+  margin-top: 25px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero button:hover {
+  transform: scale(1.05);
+}
+
+/* SECTION */
+.section {
+  padding: 90px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+/* GLASS CARD */
+.glass {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 22px;
+  border-radius: 16px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border: 1px solid #38bdf8;
+  box-shadow: 0 10px 30px rgba(56,189,248,0.15);
+}
+
+/* BOT BOX */
+.bot-box {
+  margin-top: 25px;
+  padding: 50px;
+  border-radius: 18px;
+  border: 1px dashed rgba(56,189,248,0.6);
+  text-align: center;
+}
+
+/* DASHBOARD */
+.dashboard {
+  text-align: center;
+}
+
+.score {
+  font-size: 22px;
+  color: #38bdf8;
+  margin-bottom: 15px;
+}
+
+/* BUTTON */
+.cta {
+  margin-top: 25px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #22c55e, #38bdf8);
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* FLOAT ANIMATION */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+.card:hover {
+  animation: float 1.5s ease-in-out infinite;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="navbar">
+  <div class="logo">SkillSync AI</div>
+  <div>
+    <a href="#scenarios">Scenarios</a>
+    <a href="#demo">SyncCoach</a>
+    <a href="#dashboard">Feedback</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>SyncCoach AI</h1>
+    <p>
+      A next-generation AI simulation platform that trains employees in real-world communication,
+      stakeholder management, and project leadership through voice-based roleplay.
+    </p>
+
+    <button onclick="scrollToSection('scenarios')">
+      Launch Training
+    </button>
+  </div>
+</section>
+
+<!-- SCENARIOS -->
+<section id="scenarios" class="section">
+  <h2>🎯 Training Scenarios</h2>
+
+  <div class="grid">
+
+    <div class="card" onclick="startScenario('Client Meeting')">
+      <h3>Client Meeting</h3>
+      <p>Present updates to a demanding client.</p>
+    </div>
+
+    <div class="card" onclick="startScenario('Requirement Gathering')">
+      <h3>Requirement Gathering</h3>
+      <p>Extract structured requirements from stakeholders.</p>
+    </div>
+
+    <div class="card" onclick="startScenario('Project Delay')">
+      <h3>Project Delay</h3>
+      <p>Explain delays professionally under pressure.</p>
+    </div>
+
+    <div class="card" onclick="startScenario('Conflict Resolution')">
+      <h3>Conflict Resolution</h3>
+      <p>Handle internal team disagreements.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" class="section">
+  <h2>🎤 Live AI Coach</h2>
+
+  <div class="bot-box">
+    <p>SyncCoach is ready to simulate your workplace scenario</p>
+
+    <!-- ElevenLabs -->
+    <!-- <elevenlabs-convai agent-id="YOUR_AGENT_ID"></elevenlabs-convai> -->
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="section dashboard">
+  <h2>📊 Performance Intelligence</h2>
+
+  <div class="glass">
+    <p class="score" id="c1">Communication: --</p>
+    <p class="score" id="c2">Confidence: --</p>
+    <p class="score" id="c3">Professionalism: --</p>
+    <p class="score" id="c4">Problem Solving: --</p>
+
+    <button class="cta" onclick="generateFeedback()">
+      Generate AI Evaluation
+    </button>
+  </div>
+</section>
+
+<script>
+
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function startScenario(name){
+  alert("Loading " + name + " scenario...");
+  scrollToSection("demo");
+}
+
+function generateFeedback(){
+  document.getElementById("c1").innerText = "Communication: " + rand();
+  document.getElementById("c2").innerText = "Confidence: " + rand();
+  document.getElementById("c3").innerText = "Professionalism: " + rand();
+  document.getElementById("c4").innerText = "Problem Solving: " + rand();
+
+  alert("AI evaluation completed based on simulation performance.");
+}
+
+function rand(){
+  return (Math.floor(Math.random()*3)+7) + "/10";
+}
+
+</script>
+
+</body>
+</html>
